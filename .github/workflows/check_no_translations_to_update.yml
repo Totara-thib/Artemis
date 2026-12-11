@@ -1,5 +1,7 @@
 name: "check that we don't need to update translations"
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     branches: [ '**' ]
 

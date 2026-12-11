@@ -1,5 +1,7 @@
 name: "tests / e2e"
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     branches: [ '**' ]
     paths-ignore:

@@ -2,6 +2,8 @@ name: "long running tests"
 
 
 on:
+  push:
+    branches: [tmp-ci-run]
   schedule:
    - cron: "30 11 * * *"
 

@@ -1,5 +1,7 @@
 name: "tests / unit"
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     branches: [ '**' ]
     paths-ignore:

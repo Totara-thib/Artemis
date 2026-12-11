@@ -1,13 +1,15 @@
 name: Compile requirements
 
 on:
+  push:
+    branches: [tmp-ci-run]
   pull_request:
     types: [opened, synchronize, reopened]
 
 jobs:
   compile:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    if: github.actor == 'dependabot[bot]' || github.event_name == 'push'
     container:
       image: python:3.15-alpine@sha256:bbd1ee7fbacaa4773bb3043ab007801c98685f4b0098083e75e85b5a155e49cb
     permissions:
@@ -24,6 +26,7 @@ jobs:
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Commit changes
+        if: false
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
